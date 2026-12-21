@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: sudu-orders-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build -w shared && npm run build -w server
+    startCommand: npm run start -w server
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 24.24.0
+      - key: JWT_SECRET
+        sync: false
+      - key: MANAGER_USERNAME
+        sync: false
+      - key: MANAGER_PASSWORD
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
+      - key: DATABASE_PATH
+        value: data/orders.db
+      - key: TRUST_PROXY_HOPS
+        value: '1'

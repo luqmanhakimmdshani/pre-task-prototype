@@ -1,0 +1,91 @@
+/*
+ * Design tokens from design.md 10.6: a light theme on unslop's graphite ramp with one accent,
+ * safety amber. Contrast figures are the WCAG ratios given in that table.
+ */
+:root {
+  /* Surfaces */
+  --surface-page: #fafafa; /* page and login background */
+  --surface-card: #ffffff; /* table container, cards, dialog, toasts */
+  --surface-raised: #f4f4f5; /* waking notice, button hover; never under muted text (4.3:1 fails) */
+  /* Table row hover. Rows hold the muted order IDs, so this is the darkest grey step that keeps
+     --text-muted at 4.5:1 (4.54:1); --surface-raised would drop it to 4.3:1. */
+  --surface-hover: #fafafa;
+
+  /* Lines */
+  --line: rgba(23, 23, 23, 0.08); /* hairlines: card borders, row dividers, header rule */
+  --line-control: #8c8c8c; /* input and select borders: 3.4:1 on white, 3.2:1 on page (17.10) */
+
+  /* Text */
+  --text-primary: #171717; /* 17.9:1 on white */
+  --text-secondary: #525252; /* 7.8:1 on white */
+  --text-muted: #737373; /* IDs and meta: 4.7:1 on white, 4.5:1 on page */
+
+  /* Accent. The fill always carries --text-primary; amber as text or a line uses --accent-ink */
+  --accent: #f5a524; /* primary button fill, top gauges: 8.8:1 with --text-primary */
+  --accent-hover: #e8971a; /* primary button hover, dark text still above 4.5:1 */
+  --accent-ink: #b45309; /* focus ring and amber on white: 5.0:1 (17.7) */
+
+  /* Negative */
+  --negative-ink: #b42318; /* field errors, overdue flag text and stamp border: above 4.5:1 */
+
+  /* Status dots, always next to the status text */
+  --status-pending: #8c8c8c;
+  --status-progress: #2f6fd6;
+  --status-completed: #16a34a;
+
+  /* Priority gauge: neutral steps, the -top pair for priority >= 70 */
+  --gauge-track: #e5e5e5;
+  --gauge-urgency: #525252;
+  --gauge-volume: #a3a3a3;
+  --gauge-urgency-top: #b45309;
+  --gauge-volume-top: #f5a524;
+
+  /* Type: Plex Sans for the interface, Plex Mono for IDs, quantities, dates and scores */
+  --font-sans: 'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+
+  /* Type sizes: --line-height-N is the line height that goes with --font-size-N */
+  --font-size-12: 12px;
+  --line-height-12: 16px;
+  --font-size-13: 13px;
+  --line-height-13: 20px;
+  --font-size-14: 14px;
+  --line-height-14: 20px;
+  --font-size-16: 16px;
+  --line-height-16: 24px;
+  --font-size-20: 20px;
+  --line-height-20: 28px;
+  --font-size-28: 28px;
+  --line-height-28: 32px;
+
+  /* Spacing on the 4 px grid: --space-N is N times 4 px */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Radius. Nested radii add up: inner = outer - padding, never below 4 px */
+  --radius-stamp: 4px; /* overdue flag */
+  --radius-control: 8px; /* buttons, inputs, selects */
+  --radius-card: 12px; /* table card, order cards, toasts */
+  --radius-dialog: 16px; /* create order dialog, login card */
+
+  /* Shadows, neutral only */
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.05); /* small things */
+  --shadow-float: 0 8px 24px rgba(0, 0, 0, 0.06); /* things that float over the page */
+
+  /* Motion: one curve for everything; base.css turns all of it off under reduced motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-hover: 140ms;
+  --duration-tooltip: 180ms;
+  --duration-enter: 320ms; /* dialog and toast entrance: fade plus --rise-distance */
+  --rise-distance: 8px;
+}

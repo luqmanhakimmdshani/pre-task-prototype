@@ -1,0 +1,14 @@
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+server/data/
+*.db
+*.db-shm
+*.db-wal
+
+.vercel

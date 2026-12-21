@@ -1,0 +1,164 @@
+/*
+ * Base styles (design.md 10.6). Needs tokens.css, which defines every var() used here.
+ * The fonts are IBM Plex, self-hosted from client/public/fonts under the SIL Open Font License
+ * 1.1 (OFL.txt in that folder). If a file is missing, the stacks in tokens.css fall back to
+ * system fonts.
+ */
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/IBMPlexSans-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/IBMPlexSans-Medium.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/IBMPlexMono-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/IBMPlexMono-Medium.woff2') format('woff2');
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Plex Sans for the interface. Tabular figures keep numbers aligned in the fallback fonts too. */
+body {
+  margin: 0;
+  background-color: var(--surface-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-14);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The app fills the viewport as one column: the waking notice, then the view. A view that takes
+   the remaining height (the login page) shrinks when the notice shows, so the page never gains a
+   scrollbar from it. */
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Controls use the interface font instead of the browser's control font. */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* Only 400 and 500 are loaded, so text the browser sets bold uses 500 instead of a faked bold. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+b,
+strong,
+th {
+  font-weight: var(--font-weight-medium);
+}
+
+/* IDs, quantities, dates and scores. */
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Keyboard focus (17.7): --accent-ink is 5.0:1 on white and 4.8:1 on the page. */
+:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+
+/* Chrome gives the date field's calendar button its own Tab stop with a square black ring, and
+   matches no :focus rule on the button itself. While focus is inside the field but not on its
+   date segments, the button has it, so the button gets the same ring as every other control. */
+input[type='date']::-webkit-calendar-picker-indicator {
+  border-radius: var(--radius-stamp);
+  outline: none;
+}
+
+input[type='date']:focus-within:not(:focus)::-webkit-calendar-picker-indicator {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+
+/* Hidden on screen, still read by screen readers. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Hover and press feedback on controls: colour changes only, named, on the one curve. */
+a,
+button,
+input,
+select,
+textarea {
+  transition-property: background-color, color, border-color;
+  transition-duration: var(--duration-hover);
+  transition-timing-function: var(--ease);
+}
+
+/* Narrow screens (18.3): iOS Safari zooms the page into any focused field set below 16 px. */
+@media (width < 640px) {
+  input,
+  select,
+  textarea {
+    font-size: var(--font-size-16);
+  }
+}
+
+/*
+ * Reduced motion (17.11): every change shows without animation. !important, so no component
+ * style can turn motion back on. Entrances must end on the element's own styles, so that an
+ * animation cut short here still leaves the element visible.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  ::backdrop {
+    transition: none !important;
+    animation: none !important;
+  }
+}
